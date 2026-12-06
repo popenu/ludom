@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>その日本語どっち？ | 本来の意味を当てる二択クイズと、覚えちがいタイプ診断</title>
+<meta name="description" content="「役不足」「敷居が高い」「足をすくわれる」。本来の意味・本来の言い方はどっち？ 10問の二択クイズで、あなたの覚えちがいのタイプを診断。インストール不要、ブラウザですぐ。">
+<meta property="og:title" content="その日本語どっち？ | 二択クイズと覚えちがいタイプ診断">
+<meta property="og:description" content="「役不足」は、役目が軽すぎる？ 重すぎる？ 10問で、覚えちがいのタイプがわかる。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header id="page-header">
+    <a class="back" href="../">← Ludom</a>
+    <h1 class="logo">その日本語<span>どっち？</span></h1>
+    <div class="header-spacer"></div>
+  </header>
+
+  <main id="page-main">
+
+    <!-- ===== スタート画面 ===== -->
+    <section id="screen-start" class="screen">
+      <div class="card start-card">
+        <div class="start-demo" aria-hidden="true">
+          <span class="demo-word">役不足</span>
+          <span class="demo-opts"><span class="demo-opt">軽すぎる</span><span class="demo-opt">重すぎる</span></span>
+        </div>
+        <h2 class="start-title">本来の意味は、<br><em>どっち？</em></h2>
+        <p class="start-lead">
+          よく使うのに、意味がゆれていることば。
+          <strong>10問の二択</strong>で、覚えちがいのタイプを診断します。
+        </p>
+        <ul class="howto">
+          <li><span class="howto-num">1</span><span class="howto-text"><b>本来の意味</b>、または<b>本来の言い方</b>を、2つから選ぶ</span></li>
+          <li><span class="howto-num">2</span><span class="howto-text">1問の制限時間は10秒。答えるたびに、ひとこと解説が出る</span></li>
+          <li><span class="howto-num">3</span><span class="howto-text">まちがえ方から、あなたの<b>覚えちがいタイプ</b>がわかる</span></li>
+        </ul>
+        <div id="start-best" class="start-best hidden">自己ベスト <strong id="start-best-value">0</strong> / 10</div>
+        <button id="btn-start" class="btn-primary">はじめる</button>
+        <p class="start-note">「本来」の基準は、文化庁「国語に関する世論調査」や国語辞典を参考にしています。ことばは変わっていくものなので、新しい使い方がまちがいとは限りません。</p>
+      </div>
+    </section>
+
+    <!-- ===== プレイ画面 ===== -->
+    <section id="screen-play" class="screen hidden">
+      <div class="hud">
+        <div class="hud-item"><div class="hud-label">問題</div><div class="hud-value mono"><span id="q-no">1</span><small>/10</small></div></div>
+        <div class="hud-item"><div class="hud-label">正解</div><div class="hud-value mono accent" id="score">0</div></div>
+        <div class="hud-item"><div class="hud-label">のこり</div><div class="hud-value mono"><span id="time">10.0</span><small>秒</small></div></div>
+      </div>
+      <div class="timebar"><div id="timebar-fill" class="timebar-fill"></div></div>
+
+      <div class="q-card">
+        <div id="q-kicker" class="q-kicker">本来の意味は？</div>
+        <div id="q-main" class="q-main word">役不足</div>
+        <div id="q-mark" class="q-mark"></div>
+      </div>
+
+      <div class="opts">
+        <button class="opt" data-i="0"><span class="opt-key">A</span><span class="opt-text" id="opt-0"></span></button>
+        <button class="opt" data-i="1"><span class="opt-key">B</span><span class="opt-text" id="opt-1"></span></button>
+      </div>
+
+      <div id="note" class="note hidden">
+        <div id="note-head" class="note-head"></div>
+        <p id="note-body" class="note-body"></p>
+        <button id="btn-next" class="btn-primary">次へ</button>
+      </div>
+    </section>
+
+    <!-- ===== 結果画面 ===== -->
+    <section id="screen-result" class="screen hidden">
+      <div class="card result-card">
+        <div class="result-kicker">10問中</div>
+        <div class="result-total"><span id="result-score" class="mono">0</span><small>問 正解</small></div>
+        <div id="result-rank" class="result-rank">読書家</div>
+        <div id="result-best" class="result-best"></div>
+
+        <div class="diag">
+          <div class="diag-kicker">あなたの覚えちがいタイプ</div>
+          <div id="diag-name" class="diag-name"></div>
+          <p id="diag-text" class="diag-text"></p>
+        </div>
+
+        <div class="bars" id="bars"></div>
+        <div class="stats">
+          <div class="stat"><div class="stat-label">平均回答時間</div><div class="stat-value mono" id="st-time">0.0秒</div></div>
+          <div class="stat"><div class="stat-label">時間切れ</div><div class="stat-value mono" id="st-timeout">0</div></div>
+        </div>
+
+        <div class="share">
+          <a id="btn-share-x" class="btn-primary" target="_blank" rel="noopener">𝕏 で結果をシェア</a>
+          <button id="btn-copy" class="btn-ghost">📋 結果をコピー</button>
+          <div id="share-note" class="share-note"></div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-retry" class="btn-primary">🔄 別の10問でもう一度</button>
+        </div>
+
+        <h3 class="review-title">今回の10問</h3>
+        <ul class="review" id="review"></ul>
+        <p class="disclaimer">「本来」の基準は、文化庁「国語に関する世論調査」や国語辞典を参考にしています。ことばは変わっていくものなので、新しい使い方がまちがいとは限りません。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="page-footer">
+    <a href="../">Ludom に戻る</a>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

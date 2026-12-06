@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>おせち詰め | 三段重をすき間なく詰めるパズル</title>
+<meta name="description" content="黒豆、伊達巻、えび、栗きんとん。形のちがう料理を回して、重箱にすき間なく詰めるパズル。一の重から三の重まで、何秒で詰められる？ インストール不要、ブラウザですぐ。">
+<meta property="og:title" content="おせち詰め | 三段重をすき間なく詰めるパズル">
+<meta property="og:description" content="形のちがう料理を回して、重箱にぴったり詰める。三段重を何秒で詰められる？">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header id="page-header">
+    <a class="back" href="../">← Ludom</a>
+    <h1 class="logo">おせち<span>詰め</span></h1>
+    <div class="header-spacer"></div>
+  </header>
+
+  <main id="page-main">
+
+    <!-- ===== スタート画面 ===== -->
+    <section id="screen-start" class="screen">
+      <div class="card start-card">
+        <div class="start-demo" aria-hidden="true">
+          <div class="mini" style="--n:3">
+            <i class="mc d-ebi"></i><i class="mc d-ebi"></i><i class="mc d-kuromame"></i>
+            <i class="mc d-datemaki"></i><i class="mc d-ebi"></i><i class="mc d-kuromame"></i>
+            <i class="mc d-datemaki"></i><i class="mc d-kamaboko"></i><i class="mc d-kamaboko"></i>
+          </div>
+        </div>
+        <h2 class="start-title">重箱に、<br><em>すき間なく。</em></h2>
+        <p class="start-lead">
+          形のちがう料理を<strong>回して、詰める</strong>。
+          一の重から三の重まで、何秒で詰められる？
+        </p>
+        <ul class="howto">
+          <li><span class="howto-num">1</span><span class="howto-text">下の料理を<b>ドラッグ</b>して、重箱に詰める</span></li>
+          <li><span class="howto-num">2</span><span class="howto-text">詰める前の料理は<b>タップで回転</b>。詰めた料理はタップで戻る</span></li>
+          <li><span class="howto-num">3</span><span class="howto-text">すき間なく埋まったら次の段へ。重箱は 4×4 → 5×5 → 6×6</span></li>
+        </ul>
+        <div id="start-best" class="start-best hidden">自己ベスト <strong id="start-best-value">0:00.0</strong></div>
+        <button id="btn-start" class="btn-primary">詰めはじめる</button>
+      </div>
+    </section>
+
+    <!-- ===== プレイ画面 ===== -->
+    <section id="screen-play" class="screen hidden">
+      <div class="hud">
+        <div class="hud-item"><div class="hud-label">段</div><div class="hud-value" id="stage-name">一の重</div></div>
+        <div class="hud-item"><div class="hud-label">タイム</div><div class="hud-value mono accent" id="time">0:00.0</div></div>
+        <div class="hud-item"><div class="hud-label">のこり</div><div class="hud-value mono"><span id="left">0</span><small>品</small></div></div>
+      </div>
+
+      <div id="board-wrap" class="board-wrap">
+        <div class="box">
+          <div id="board" class="board"></div>
+          <div id="banner" class="banner hidden"></div>
+        </div>
+      </div>
+
+      <div id="tray" class="tray"></div>
+      <div class="play-foot">
+        <span class="play-hint">タップで回転・ドラッグで詰める</span>
+        <button id="btn-reset" class="btn-mini">↺ 全部もどす</button>
+      </div>
+    </section>
+
+    <!-- ===== 結果画面 ===== -->
+    <section id="screen-result" class="screen hidden">
+      <div class="card result-card">
+        <div class="result-kicker">三段重、詰め完了</div>
+        <div class="result-total"><span id="result-time" class="mono">0:00.0</span></div>
+        <div id="result-rank" class="result-rank">詰めの名人</div>
+        <div id="result-best" class="result-best"></div>
+        <p id="result-comment" class="result-comment"></p>
+        <div class="minis" id="minis"></div>
+        <p id="result-wish" class="result-wish"></p>
+        <div class="share">
+          <a id="btn-share-x" class="btn-primary" target="_blank" rel="noopener">𝕏 で結果をシェア</a>
+          <button id="btn-copy" class="btn-ghost">📋 結果をコピー</button>
+          <div id="share-note" class="share-note"></div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-retry" class="btn-primary">🔄 もう一度</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="page-footer">
+    <a href="../">Ludom に戻る</a>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

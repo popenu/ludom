@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>福笑い | 目かくしで顔を作る、お正月の記憶ゲーム</title>
+<meta name="description" content="お手本の顔を3秒おぼえたら、目かくし。まゆ・目・はな・くちを、見えないまま置いていく。できあがった顔は画像で保存できる、お正月の福笑い。インストール不要、ブラウザですぐ。">
+<meta property="og:title" content="福笑い | 目かくしで顔を作る">
+<meta property="og:description" content="3秒おぼえて、見えないまま顔を作る。どんな顔になるかは、めくってからのお楽しみ。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header id="page-header">
+    <a class="back" href="../">← Ludom</a>
+    <h1 class="logo">福<span>笑い</span></h1>
+    <div class="header-spacer"></div>
+  </header>
+
+  <main id="page-main">
+
+    <!-- ===== スタート画面 ===== -->
+    <section id="screen-start" class="screen">
+      <div class="card start-card">
+        <canvas id="start-face" class="start-face" aria-hidden="true"></canvas>
+        <h2 class="start-title">見えないまま、<br><em>顔を作る。</em></h2>
+        <p class="start-lead">
+          お手本を<strong>3秒</strong>おぼえたら、目かくし。
+          まゆ・目・はな・くちを、勘で置いていく。
+        </p>
+        <ul class="howto">
+          <li><span class="howto-num">1</span><span class="howto-text">顔の場所とかたむきは<b>毎回ちがう</b>。よく見ておぼえる</span></li>
+          <li><span class="howto-num">2</span><span class="howto-text">目かくし中は、言われたパーツの場所を<b>タップ</b>して置く（6つ）</span></li>
+          <li><span class="howto-num">3</span><span class="howto-text">めくると採点。できた顔は<b>画像で保存</b>できる</span></li>
+        </ul>
+        <div id="start-best" class="start-best hidden">自己ベスト <strong id="start-best-value">0</strong> 点</div>
+        <button id="btn-start" class="btn-primary">福笑い、はじめ</button>
+      </div>
+    </section>
+
+    <!-- ===== プレイ画面 ===== -->
+    <section id="screen-play" class="screen hidden">
+      <div class="prompt">
+        <canvas id="part-icon" class="part-icon hidden" aria-hidden="true"></canvas>
+        <div class="prompt-body">
+          <div id="prompt-text" class="prompt-text">よく見て、おぼえて</div>
+          <div id="prompt-sub" class="prompt-sub">お手本</div>
+        </div>
+        <div id="prompt-count" class="prompt-count"></div>
+      </div>
+      <div class="timebar"><div id="timebar-fill" class="timebar-fill"></div></div>
+
+      <div class="board-wrap">
+        <canvas id="board" class="board"></canvas>
+      </div>
+
+      <div id="result" class="card result-card hidden">
+        <div class="result-kicker">お手本との近さ</div>
+        <div class="result-total"><span id="result-score" class="mono">0</span><small>点</small></div>
+        <div id="result-rank" class="result-rank">愛嬌のある顔</div>
+        <div id="result-best" class="result-best"></div>
+        <p id="result-comment" class="result-comment"></p>
+        <div class="chips" id="chips"></div>
+        <button id="btn-ghost" class="btn-ghost btn-small">👀 お手本を重ねる</button>
+        <div class="share">
+          <button id="btn-image" class="btn-primary">📷 できた顔を画像で保存</button>
+          <a id="btn-share-x" class="btn-ghost" target="_blank" rel="noopener">𝕏 で結果をシェア</a>
+          <button id="btn-copy" class="btn-ghost">📋 結果をコピー</button>
+          <div id="share-note" class="share-note"></div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-retry" class="btn-primary">🔄 もう一度</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="page-footer">
+    <a href="../">Ludom に戻る</a>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

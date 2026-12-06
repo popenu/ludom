@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>注文おぼえて | 居酒屋の注文を覚えて配膳する記憶ゲーム</title>
+<meta name="description" content="「1番さん、生ビール」「3番さん、からあげ」。居酒屋の注文を覚えて、できた料理を正しいテーブルに運ぶ。ラウンドごとに注文が1品ずつ増えていく記憶ゲーム。インストール不要、ブラウザですぐ。">
+<meta property="og:title" content="注文おぼえて | 居酒屋の記憶ゲーム">
+<meta property="og:description" content="どのテーブルが何を頼んだか、メモなしで覚えられる？ 注文は1品ずつ増えていく。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header id="page-header">
+    <a class="back" href="../">← Ludom</a>
+    <h1 class="logo">注文<span>おぼえて</span></h1>
+    <button id="btn-mute" class="mute" aria-label="音のオン・オフ">🔊</button>
+  </header>
+
+  <main id="page-main">
+
+    <!-- ===== スタート画面 ===== -->
+    <section id="screen-start" class="screen">
+      <div class="card start-card">
+        <div class="start-demo" aria-hidden="true">
+          <span class="demo-table">1<small>番</small></span>
+          <span class="demo-bubble">🍺 生ビール！</span>
+        </div>
+        <h2 class="start-title">メモは、<br><em>とれません。</em></h2>
+        <p class="start-lead">
+          居酒屋のホールに立って、<strong>注文をぜんぶ覚える</strong>。
+          できた料理を、頼んだテーブルへ。
+        </p>
+        <ul class="howto">
+          <li><span class="howto-num">1</span><span class="howto-text">テーブルが順番に注文する。<b>だれが何を頼んだか</b>覚える</span></li>
+          <li><span class="howto-num">2</span><span class="howto-text">料理が出てきたら、頼んだテーブルを<b>タップ</b>して配膳</span></li>
+          <li><span class="howto-num">3</span><span class="howto-text">ラウンドごとに注文が1品ふえる。<b class="c-ng">3回まちがえたら</b>閉店</span></li>
+        </ul>
+        <div id="start-best" class="start-best hidden">自己ベスト <strong id="start-best-value">0</strong> 品</div>
+        <button id="btn-start" class="btn-primary">開店する</button>
+        <p class="start-note">PC は 数字キー（1〜6）でもテーブルを選べます</p>
+      </div>
+    </section>
+
+    <!-- ===== プレイ画面 ===== -->
+    <section id="screen-play" class="screen hidden">
+      <div class="hud">
+        <div class="hud-item"><div class="hud-label">ラウンド</div><div class="hud-value mono" id="round">1</div></div>
+        <div class="hud-item"><div class="hud-label">配膳</div><div class="hud-value mono accent"><span id="served">0</span><small>品</small></div></div>
+        <div class="hud-item"><div class="hud-label">ミスできる回数</div><div class="hud-value lives" id="lives"></div></div>
+      </div>
+
+      <div id="tables" class="tables"></div>
+
+      <div id="counter" class="counter">
+        <div id="counter-label" class="counter-label">注文を聞いています</div>
+        <div id="counter-main" class="counter-main"></div>
+        <div class="timebar"><div id="timebar-fill" class="timebar-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== 結果画面 ===== -->
+    <section id="screen-result" class="screen hidden">
+      <div class="card result-card">
+        <div class="result-kicker">本日の配膳</div>
+        <div class="result-total"><span id="result-score" class="mono">0</span><small>品</small></div>
+        <div id="result-rank" class="result-rank">ふつうのバイト</div>
+        <div id="result-best" class="result-best"></div>
+        <p id="result-comment" class="result-comment"></p>
+        <div class="stats">
+          <div class="stat"><div class="stat-label">到達ラウンド</div><div class="stat-value mono" id="st-round">0</div></div>
+          <div class="stat"><div class="stat-label">ノーミスの回</div><div class="stat-value mono" id="st-perfect">0</div></div>
+          <div class="stat"><div class="stat-label">一度に覚えた最大</div><div class="stat-value mono" id="st-span">0品</div></div>
+        </div>
+        <div class="share">
+          <a id="btn-share-x" class="btn-primary" target="_blank" rel="noopener">𝕏 で結果をシェア</a>
+          <button id="btn-copy" class="btn-ghost">📋 結果をコピー</button>
+          <div id="share-note" class="share-note"></div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-retry" class="btn-primary">🔄 もう一度</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="page-footer">
+    <a href="../">Ludom に戻る</a>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>餅つき | 杵の合間に餅を返す、30秒のリズムゲーム</title>
+<meta name="description" content="うさぎの杵に合わせて、合間にすばやく餅を返す。テンポはどんどん上がり、「ため」も入る。タイミングを外すと手を叩かれる、30秒のリズムゲーム。インストール不要、ブラウザですぐ。">
+<meta property="og:title" content="餅つき | 30秒のリズムゲーム">
+<meta property="og:description" content="ぺったん、はいっ、ぺったん、はいっ。杵の合間に餅を返せ。手を叩かれたら3回で交代。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header id="page-header">
+    <a class="back" href="../">← Ludom</a>
+    <h1 class="logo">餅<span>つき</span></h1>
+    <button id="btn-mute" class="mute" aria-label="音のオン・オフ">🔊</button>
+  </header>
+
+  <main id="page-main">
+
+    <!-- ===== スタート画面 ===== -->
+    <section id="screen-start" class="screen">
+      <div class="card start-card">
+        <div class="start-demo" aria-hidden="true">
+          <span class="demo-word a">ぺったん</span>
+          <span class="demo-word b">はいっ</span>
+          <span class="demo-word a">ぺったん</span>
+        </div>
+        <h2 class="start-title">杵の合間に、<br><em>餅を返せ。</em></h2>
+        <p class="start-lead">
+          あなたは<strong>返し手</strong>。うさぎが杵をつく合間に、タップで餅を返す。
+          テンポは30秒でどんどん上がる。
+        </p>
+        <ul class="howto">
+          <li><span class="howto-num">1</span><span class="howto-text">つきとつきの<b>ちょうど真ん中</b>で返すと「ぴったり」で2点。合間なら1点</span></li>
+          <li><span class="howto-num">2</span><span class="howto-text">杵が下りてくるときに手を出すと<b class="c-ng">叩かれる</b>。3回で交代</span></li>
+          <li><span class="howto-num">3</span><span class="howto-text">「ためるよ！」と言われたら、次のつきは<b>半拍おくれて</b>落ちてくる</span></li>
+        </ul>
+        <div id="start-best" class="start-best hidden">自己ベスト <strong id="start-best-value">0</strong> 点</div>
+        <button id="btn-start" class="btn-primary">餅つき、はじめ</button>
+        <p class="start-note">画面のどこをタップしても返せます。PC は スペースキー</p>
+      </div>
+    </section>
+
+    <!-- ===== プレイ画面 ===== -->
+    <section id="screen-play" class="screen hidden">
+      <div class="hud">
+        <div class="hud-item"><div class="hud-label">得点</div><div class="hud-value mono accent" id="score">0</div></div>
+        <div class="hud-item"><div class="hud-label">連続</div><div class="hud-value mono" id="combo">0</div></div>
+        <div class="hud-item"><div class="hud-label">手</div><div class="hud-value lives" id="lives"></div></div>
+      </div>
+      <div class="timebar"><div id="timebar-fill" class="timebar-fill"></div></div>
+
+      <div id="stage" class="stage">
+        <svg id="scene" viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="180" cy="254" rx="172" ry="13" fill="#eadcc2"/>
+
+          <!-- うさぎ（つき手） -->
+          <g id="rabbit" stroke="#cbbba6" stroke-width="2">
+            <ellipse cx="56" cy="250" rx="15" ry="7" fill="#fff"/>
+            <ellipse cx="86" cy="250" rx="15" ry="7" fill="#fff"/>
+            <ellipse cx="70" cy="206" rx="32" ry="44" fill="#fff"/>
+            <g id="rabbit-head">
+              <ellipse cx="62" cy="96" rx="8" ry="25" fill="#fff" transform="rotate(-10 62 96)"/>
+              <ellipse cx="62" cy="99" rx="3.5" ry="15" fill="#f7b6c0" stroke="none" transform="rotate(-10 62 99)"/>
+              <ellipse cx="86" cy="94" rx="8" ry="25" fill="#fff" transform="rotate(8 86 94)"/>
+              <ellipse cx="86" cy="97" rx="3.5" ry="15" fill="#f7b6c0" stroke="none" transform="rotate(8 86 97)"/>
+              <circle cx="76" cy="138" r="27" fill="#fff"/>
+              <path d="M50 131 Q76 117 102 131" stroke="#d8352a" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <circle cx="91" cy="141" r="3.2" fill="#2b211b" stroke="none"/>
+              <circle cx="96" cy="152" r="5" fill="#f9c1c8" stroke="none"/>
+              <path d="M100 145 q4 2 0 5" stroke="#2b211b" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            </g>
+            <path d="M88 186 Q104 172 120 165" stroke="#cbbba6" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <path d="M88 186 Q104 172 120 165" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- 臼 -->
+          <path d="M150 204 L250 204 L240 256 Q200 265 160 256 Z" fill="#a8733f"/>
+          <path d="M153 224 Q200 234 247 224" stroke="#8a5a2e" stroke-width="4" fill="none"/>
+          <ellipse cx="200" cy="204" rx="52" ry="12" fill="#8a5a2e"/>
+          <ellipse cx="200" cy="206" rx="43" ry="8" fill="#6d4421"/>
+
+          <!-- 餅 -->
+          <g id="mochi">
+            <g id="mochi-in">
+              <ellipse cx="200" cy="196" rx="38" ry="15" fill="#fffdf5" stroke="#e3d8c0" stroke-width="2"/>
+              <g id="grains" fill="#efe6d0">
+                <ellipse cx="178" cy="194" rx="4" ry="2.4"/><ellipse cx="190" cy="188" rx="4" ry="2.4"/>
+                <ellipse cx="204" cy="192" rx="4" ry="2.4"/><ellipse cx="218" cy="189" rx="4" ry="2.4"/>
+                <ellipse cx="186" cy="200" rx="4" ry="2.4"/><ellipse cx="200" cy="203" rx="4" ry="2.4"/>
+                <ellipse cx="214" cy="199" rx="4" ry="2.4"/><ellipse cx="226" cy="196" rx="4" ry="2.4"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- 返し手の手 -->
+          <g id="hand">
+            <rect x="262" y="181" width="120" height="26" rx="13" fill="#2f4a7a"/>
+            <rect x="262" y="181" width="12" height="26" fill="#fff" opacity="0.85"/>
+            <ellipse id="hand-skin" cx="250" cy="194" rx="18" ry="12" fill="#f6cfa8" stroke="#d8a878" stroke-width="2"/>
+          </g>
+
+          <!-- 杵 -->
+          <g id="kine">
+            <rect x="98" y="160" width="112" height="8" rx="4" fill="#9b6b3a"/>
+            <rect x="190" y="134" width="30" height="54" rx="7" fill="#d2a468" stroke="#9b6b3a" stroke-width="2"/>
+            <rect x="191" y="178" width="28" height="9" rx="4.5" fill="#b98548"/>
+            <circle cx="118" cy="164" r="8" fill="#fff" stroke="#cbbba6" stroke-width="2"/>
+            <circle cx="133" cy="164" r="8" fill="#fff" stroke="#cbbba6" stroke-width="2"/>
+          </g>
+        </svg>
+
+        <div id="judge" class="judge"></div>
+        <div id="pettan" class="pettan">ぺったん</div>
+        <div id="tame" class="tame">ためるよ！</div>
+        <div id="countdown" class="countdown hidden">3</div>
+      </div>
+
+      <button id="btn-tap" class="tap-btn">はいっ<small>（返す）</small></button>
+    </section>
+
+    <!-- ===== 結果画面 ===== -->
+    <section id="screen-result" class="screen hidden">
+      <div class="card result-card">
+        <div class="result-kicker" id="result-kicker">つきあがり</div>
+        <div class="result-total"><span id="result-score" class="mono">0</span><small>点</small></div>
+        <div id="result-rank" class="result-rank">頼れる返し手</div>
+        <div id="result-best" class="result-best"></div>
+        <p id="result-comment" class="result-comment"></p>
+        <div class="stats">
+          <div class="stat"><div class="stat-label">返した回数</div><div class="stat-value mono" id="st-turn">0/0</div></div>
+          <div class="stat"><div class="stat-label">ぴったり</div><div class="stat-value mono" id="st-perfect">0</div></div>
+          <div class="stat"><div class="stat-label">叩かれた</div><div class="stat-value mono" id="st-hurt">0</div></div>
+        </div>
+        <div class="share">
+          <a id="btn-share-x" class="btn-primary" target="_blank" rel="noopener">𝕏 で結果をシェア</a>
+          <button id="btn-copy" class="btn-ghost">📋 結果をコピー</button>
+          <div id="share-note" class="share-note"></div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-retry" class="btn-primary">🔄 もう一度</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="page-footer">
+    <a href="../">Ludom に戻る</a>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
